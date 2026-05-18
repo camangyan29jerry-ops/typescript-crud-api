@@ -1,10 +1,11 @@
-import { Sequelize, ModelStatic, Model } from 'sequelize';
+import { Sequelize } from 'sequelize';
 import config from '../../config.json';
+import { UserModel } from '../users/user.model';
 
 // Define the shape of our db object
 export interface Database {
   sequelize: Sequelize;
-  User: ModelStatic<Model>;
+  User: typeof UserModel;
 }
 
 // Initialize as empty object, populated during initialize()
@@ -29,7 +30,7 @@ export async function initialize(): Promise<void> {
 
   // Import and initialize models
   const { initUserModel } = await import('../users/user.model');
-  db.User = initUserModel(sequelize) as ModelStatic<Model>;
+  db.User = initUserModel(sequelize) as typeof UserModel;
 
   // Sync all models (creates/alters tables)
   await sequelize.sync({ alter: true });
