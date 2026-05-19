@@ -180,6 +180,4 @@ curl -X POST http://localhost:4000/users \
 - `Promise<T>` return types — explicit async function signatures
 - Joi + TypeScript — compile-time **and** runtime validation
 
----
 
-*Handout v1.0 | © 2026 Integrative Programming and Technologies | For educational use only*

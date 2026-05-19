@@ -22,16 +22,20 @@ app.get('/', (_req, res) => {
 // ── Global error handler (must be last) ──────────────────────────────────────
 app.use(errorHandler);
 
-// ── Start server after DB is ready ────────────────────────────────────────────
+// ── Start server after DB is ready (except in test mode) ───────────────
 const PORT = process.env.PORT ? parseInt(process.env.PORT) : 4000;
 
-initialize()
-  .then(() => {
-    app.listen(PORT, () => {
-      console.log(`✅ Server running on http://localhost:${PORT}`);
+if (process.env.NODE_ENV !== 'test') {
+  initialize()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`✅ Server running on http://localhost:${PORT}`);
+      });
+    })
+    .catch((err: Error) => {
+      console.error('❌ Failed to initialize database:', err.message);
+      process.exit(1);
     });
-  })
-  .catch((err: Error) => {
-    console.error('❌ Failed to initialize database:', err.message);
-    process.exit(1);
-  });
+}
+
+export { app };

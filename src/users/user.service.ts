@@ -31,7 +31,8 @@ export async function create(params: UserCreationAttributes): Promise<UserModel>
     user.passwordHash = await bcrypt.hash(params.passwordHash, 10);
   }
 
-  return db.User.create(user as UserAttributes) as Promise<UserModel>;
+  const createdUser = await db.User.create(user as UserAttributes) as UserModel;
+  return getById(createdUser.id);
 }
 
 // ── UPDATE ───────────────────────────────────────────────────────────────────
