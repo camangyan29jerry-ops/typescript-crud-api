@@ -7,5 +7,6 @@ module.exports = {
     '^_middleware/(.*)$': '<rootDir>/src/_middleware/$1',
     '^users/(.*)$': '<rootDir>/src/users/$1'
   },
-  setupFilesAfterEnv: ['<rootDir>/src/_helpers/setupTestDb.ts']
+  setupFilesAfterEnv: ['<rootDir>/src/_helpers/setupTestDb.ts'],
+  testPathIgnorePatterns: ['<rootDir>/dist/']
 };
